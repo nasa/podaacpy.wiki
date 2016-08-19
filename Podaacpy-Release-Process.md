@@ -38,7 +38,7 @@ Once you've successfully uploaded to PyPI Test, perform the same steps but point
 
 ### Publish to Pypi
 
-python setup.py egg_info -Rb '' sdist register upload
+```python setup.py egg_info -Rb '' sdist register upload```
 
 You should now see the package present within Pypi.
 
