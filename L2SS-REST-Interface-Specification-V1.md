@@ -136,6 +136,7 @@ GET /l2ss/preview/[dataset Id]/[year]/[doy]/[granule name]/[variable].png
 **Description**: returns thumbnail image of selected variable for selected granule.
 
 **Parameters**:
+
 |Name |Type   |Description   |
 |---|---|---|
 |datasetId|string|Search granules belong to given PODAAC Dataset persistent ID|
