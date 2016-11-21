@@ -16,8 +16,7 @@ This document specifies the RESTful client-server interface for the HiTIDE appli
 |variable   |string   |Search for datasets with variable name. For multi-value input, this input can be used multiple times. Example: Sea Surface Temperature   |
 |sensor   |String   |Search for datasets with sensor. For multi-value input, this input can be used multiple times.|
 |provider   |String   |Search for datasets with provider. For multi-value input, this input can be used multiple times.    |
-|startTime|date|Lower time bound. If not specified, lower time bound of the dataset will be used.
-Example: 2011-12-31T23:59:59-06:00Z|
+|startTime|date|Lower time bound. If not specified, lower time bound of the dataset will be used. Example: 2011-12-31T23:59:59-06:00Z|
 |endTime|date|Upper time bound. If not specified, upper time bound of the dataset will be used.
 Example: 2019-12-31T23:59:59-06:00Z|
 |datasetId|string|Search dataset belong to given PODAAC Dataset persistent ID|
@@ -80,30 +79,38 @@ search for granules for dataset persistentId = PODAAC-ASOP2-25X01 and granule na
 ```http://graywhale:9082/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01&name=*20150123*&sort=Granule-StartTime%20asc```
 
 ## Granules Availability
-GET /l2ss/granule/availability
-Description: calculates granule counts per day or month from given date range..
-Parameters:
-Name Type Description
-datasetId string Search granules belong to given PODAAC Dataset persistent ID
-startTime date Lower time bound. If not specified, lower time bound of the granules will be used.
-Example: 2011-12-31T23:59:59-06:00Z
-endTime date Upper time bound. If not specified, upper time bound of the granules will be used.
-Example: 2019-12-31T23:59:59-06:00Z
-gap string The size of each date range expressed as an interval to be added to the lower bound.
-Example: "DAY", "MONTHS"
-bbox string Search granules with Bounding box
-Example: [-180,-90,180,90] (w,s,e,n)
-Example
+
+```GET /l2ss/granule/availability```
+
+**Description**: calculates granule counts per day or month from given date range.
+
+**Parameters**:
+
+|Name |Type   |Description   |
+|---|---|---|
+|datasetId|string|Search granules belong to given PODAAC Dataset persistent ID|
+|startTime|date|Lower time bound. If not specified, lower time bound of the granules will be used. Example: 2011-12-31T23:59:59-06:00Z|
+|endTime|date|Upper time bound. If not specified, upper time bound of the granules will be used. Example: 2019-12-31T23:59:59-06:00Z|
+|gap|string|The size of each date range expressed as an interval to be added to the lower bound. Example: "DAY", "MONTHS"|
+|bbox|string|Search granules with Bounding box Example: [-180,-90,180,90] (w,s,e,n)|
+
+**Example**
+
 calculate daily granule counts from 2014-10-12 11:42:00Z to 2016-10-12 11:42:00Z for dataset persistentId = PODAAC-ASOP2-25X01
-http://graywhale:9082/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTim
-e=2016-10-12T11:42:00Z&gap=DAY
+
+```http://graywhale:9082/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTime=2016-10-12T11:42:00Z&gap=DAY```
+
 calculate monthly granule counts from 2014-10-12 11:42:00Z to 2016-10-12 11:42:00Z for dataset persistentId = PODAAC-ASOP2-25X01
-http://graywhale:9082/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTim
-e=2016-10-12T11:42:00Z&gap=MONTHS
-Granule Preview Image Service
-GET /l2ss/preview/[dataset Id]/[year]/[doy]/[granule name]/[variable].png
-Description: returns thumbnail image of selected variable for selected granule.
-Parameters:
+
+```http://graywhale:9082/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTime=2016-10-12T11:42:00Z&gap=MONTHS```
+
+## Granule Preview Image Service
+
+```GET /l2ss/preview/[dataset Id]/[year]/[doy]/[granule name]/[variable].png```
+
+**Description**: returns thumbnail image of selected variable for selected granule.
+
+**Parameters**:
 Name Type Description
 datasetId string Search granules belong to given PODAAC Dataset persistent ID
 granule name string granule name
