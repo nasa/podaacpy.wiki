@@ -17,8 +17,7 @@ This document specifies the RESTful client-server interface for the HiTIDE appli
 |sensor   |String   |Search for datasets with sensor. For multi-value input, this input can be used multiple times.|
 |provider   |String   |Search for datasets with provider. For multi-value input, this input can be used multiple times.    |
 |startTime|date|Lower time bound. If not specified, lower time bound of the dataset will be used. Example: 2011-12-31T23:59:59-06:00Z|
-|endTime|date|Upper time bound. If not specified, upper time bound of the dataset will be used.
-Example: 2019-12-31T23:59:59-06:00Z|
+|endTime|date|Upper time bound. If not specified, upper time bound of the dataset will be used. Example: 2019-12-31T23:59:59-06:00Z|
 |datasetId|string|Search dataset belong to given PODAAC Dataset persistent ID|
 |itemsPerPage|int|number of results to return.|
 |startIndex|int|start index of result|
