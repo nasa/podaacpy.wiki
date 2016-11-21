@@ -29,13 +29,13 @@ GET /l2ss/dataset/search
 search for dataset metadata with podaac dataset id
 
 ```
-http://graywhale:9082/l2ss/dataset/search?datasetId=PODAAC-ASOP2-25X01
+http://podaac-tools.jpl.nasa.gov/l2ss/dataset/search?datasetId=PODAAC-ASOP2-25X01
 ```
 
 search for datasets which have variable Sea Surface Temperature or Surface Wind
 
 ```
-http://graywhale:9082/l2ss/dataset/search?variable=Sea%20Surface%20Temperature&variable=Surface%20Wind
+http://podaac-tools.jpl.nasa.gov/l2ss/dataset/search?variable=Sea%20Surface%20Temperature&variable=Surface%20Wind
 ```
 
 ## Dataset Variable
@@ -57,7 +57,7 @@ GET /l2ss/dataset/variable
 retrieve dataset configuration information for dataset with persistent id PODAAC-ASOP2-25X01
 
 ```
-http://graywhale:9082/l2ss/dataset/variable?datasetId=PODAAC-ASOP2-25X01
+http://podaac-tools.jpl.nasa.gov/l2ss/dataset/variable?datasetId=PODAAC-ASOP2-25X01
 ```
 
 ## Search Granules
@@ -86,13 +86,13 @@ GET /l2ss/granule/search
 search for granules for dataset persistentId = PODAAC-ASOP2-25X01
 
 ```
-http://graywhale:9082/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01
+http://podaac-tools.jpl.nasa.gov/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01
 ```
 
 search for granules for dataset persistentId = PODAAC-ASOP2-25X01 and granule name pattern *2015123* and sorted by Granule-StartTime.
 
 ```
-http://graywhale:9082/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01&name=*20150123*&sort=Granule-StartTime%20asc
+http://podaac-tools.jpl.nasa.gov/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01&name=*20150123*&sort=Granule-StartTime%20asc
 ```
 
 ## Granules Availability
@@ -118,13 +118,13 @@ GET /l2ss/granule/availability
 calculate daily granule counts from 2014-10-12 11:42:00Z to 2016-10-12 11:42:00Z for dataset persistentId = PODAAC-ASOP2-25X01
 
 ```
-http://graywhale:9082/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTime=2016-10-12T11:42:00Z&gap=DAY
+http://podaac-tools.jpl.nasa.gov/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTime=2016-10-12T11:42:00Z&gap=DAY
 ```
 
 calculate monthly granule counts from 2014-10-12 11:42:00Z to 2016-10-12 11:42:00Z for dataset persistentId = PODAAC-ASOP2-25X01
 
 ```
-http://graywhale:9082/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTime=2016-10-12T11:42:00Z&gap=MONTHS
+http://podaac-tools.jpl.nasa.gov/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTime=2016-10-12T11:42:00Z&gap=MONTHS
 ```
 
 ## Granule Preview Image Service
@@ -149,13 +149,13 @@ GET /l2ss/preview/[dataset Id]/[year]/[doy]/[granule name]/[variable].png
 Granule search service returns root URL for the images such as follow
 
 ```
-http://graywhale:9081/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39 344_eps_o_250_2300_ovw.l2.nc
+http://podaac-tools.jpl.nasa.gov/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39 344_eps_o_250_2300_ovw.l2.nc
 ```
 
 and variable names can be found from dataset variable service. Both information can be used to form the URL.
 
 ```
-http://graywhale:9081/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39
+http://podaac-tools.jpl.nasa.gov/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39
 344_eps_o_250_2300_ovw.l2.nc/[variable].png
 ```
 
@@ -164,7 +164,7 @@ http://graywhale:9081/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_00
 Thumbnail image for dataset PODAAC-ASOP2-25X01, granule ascat_20140520_005700_metopa_39344_eps_o_250_2300_ovw.l2.nc and "variable wind_speed"
 
 ```
-http://graywhale:9081/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39
+http://podaac-tools.jpl.nasa.gov/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39
 344_eps_o_250_2300_ovw.l2.nc/wind_speed.png
 ```
 
@@ -179,7 +179,7 @@ GET /l2ss/palettes/[palette name].json
 **Example**
 
 ```
-http://graywhale:9082/l2ss/palettes/paletteMedspirationIndexed.json
+http://podaac-tools.jpl.nasa.gov/l2ss/palettes/paletteMedspirationIndexed.json
 ```
 
 ## Granule Download Service
@@ -290,7 +290,7 @@ note : partial error means done with some error. error means the whole process f
   "totalNumGranule": 66,
   "granuleCompleted": 66,
   "jobCreated": "2016-03-08T07:20:01",
-  "resultURLs": ["http://graywhale:9080/cd989a60-713b-4489-93a8-f3f545081a1a/285c8c6e-76ce-478e-b334-00374b84ce1b.zip"],
+  "resultURLs": ["http://podaac-tools.jpl.nasa.gov/cd989a60-713b-4489-93a8-f3f545081a1a/285c8c6e-76ce-478e-b334-00374b84ce1b.zip"],
   "errorCount": 1,
   "token": "cd989a60-713b-4489-93a8-f3f545081a1a",
   "status": "partial error"
@@ -300,5 +300,5 @@ note : partial error means done with some error. error means the whole process f
 **Example**
 
 ```
-http://graywhale:9082/l2ss/subset/status?token=fakeToken
+http://podaac-tools.jpl.nasa.gov/l2ss/subset/status?token=fakeToken
 ```
