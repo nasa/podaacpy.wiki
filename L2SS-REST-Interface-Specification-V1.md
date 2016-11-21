@@ -11,11 +11,11 @@ This document specifies the RESTful client-server interface for the HiTIDE appli
 
 **Parameters**:
 
-|Name |Type   |Description   |
+|Name |Type|Description|
 |---|---|---|
-|variable   |string   |Search for datasets with variable name. For multi-value input, this input can be used multiple times. Example: Sea Surface Temperature   |
-|sensor   |String   |Search for datasets with sensor. For multi-value input, this input can be used multiple times.|
-|provider   |String   |Search for datasets with provider. For multi-value input, this input can be used multiple times.    |
+|variable   |string   |Search for datasets with variable name. For multi-value input, this input can be used multiple times. Example: Sea Surface Temperature|
+|sensor|String|Search for datasets with sensor. For multi-value input, this input can be used multiple times.|
+|provider|String|Search for datasets with provider. For multi-value input, this input can be used multiple times.|
 |startTime|date|Lower time bound. If not specified, lower time bound of the dataset will be used. Example: 2011-12-31T23:59:59-06:00Z|
 |endTime|date|Upper time bound. If not specified, upper time bound of the dataset will be used. Example: 2019-12-31T23:59:59-06:00Z|
 |datasetId|string|Search dataset belong to given PODAAC Dataset persistent ID|
@@ -26,11 +26,11 @@ This document specifies the RESTful client-server interface for the HiTIDE appli
 
 search for dataset metadata with podaac dataset id
 
-```http://graywhale:9082/l2ss/dataset/search?datasetId=PODAAC-ASOP2-25X01```
+http://graywhale:9082/l2ss/dataset/search?datasetId=PODAAC-ASOP2-25X01
 
 search for datasets which have variable Sea Surface Temperature or Surface Wind
 
-```http://graywhale:9082/l2ss/dataset/search?variable=Sea%20Surface%20Temperature&variable=Surface%20Wind```
+http://graywhale:9082/l2ss/dataset/search?variable=Sea%20Surface%20Temperature&variable=Surface%20Wind
 
 ## Dataset Variable
 
@@ -39,7 +39,7 @@ search for datasets which have variable Sea Surface Temperature or Surface Wind
 **Description**: retrieves dataset configuration information including variables.
 
 **Parameters**:
-|Name |Type   |Description   |
+|Name|Type|Description|
 |---|---|---|
 |datasetId|string|datasetId for the configuration information|
   
@@ -56,6 +56,7 @@ retrieve dataset configuration information for dataset with persistent id PODAAC
 **Description**: Retrieve all base granule information (datasetId, start time, end time) matching the specified datasetId, date, and region. This approach may change if the data/querying turns out to be too expensive. Response is structured in a minimalistic way to cut down on the file size.
 
 **Parameters**:
+
 |Name |Type   |Description   |
 |---|---|---|
 |datasetId|string|Search granules belong to given PODAAC Dataset persistent ID|
