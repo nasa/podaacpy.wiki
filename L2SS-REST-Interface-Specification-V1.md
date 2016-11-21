@@ -12,63 +12,74 @@ This document specifies the RESTful client-server interface for the HiTIDE appli
 **Parameters**:
 
 |Name |Type   |Description   |
-|---|---|---|---|---|
+|---|---|---|
 |variable   |string   |Search for datasets with variable name. For multi-value input, this input can be used multiple times. Example: Sea Surface Temperature   |
-|   |   |   |   |   |
-|   |   |   |   |   |
-  
-  
-sensor String Search for datasets with sensor. For multi-value input, this input can be used multiple times.
-provider String Search for datasets with provider. For multi-value input, this input can be used multiple times.
-startTime date Lower time bound. If not specified, lower time bound of the dataset will be used.
-Example: 2011-12-31T23:59:59-06:00Z
-endTime date Upper time bound. If not specified, upper time bound of the dataset will be used.
-Example: 2019-12-31T23:59:59-06:00Z
-datasetId string Search dataset belong to given PODAAC Dataset persistent ID
-itemsPerPage int number of results to return.
-startIndex int start index of result
-Example
+|sensor   |String   |Search for datasets with sensor. For multi-value input, this input can be used multiple times.|
+|provider   |String   |Search for datasets with provider. For multi-value input, this input can be used multiple times.    |
+|startTime|date|Lower time bound. If not specified, lower time bound of the dataset will be used.
+Example: 2011-12-31T23:59:59-06:00Z|
+|endTime|date|Upper time bound. If not specified, upper time bound of the dataset will be used.
+Example: 2019-12-31T23:59:59-06:00Z|
+|datasetId|string|Search dataset belong to given PODAAC Dataset persistent ID|
+|itemsPerPage|int|number of results to return.|
+|startIndex|int|start index of result|
+
+**Example**
+
 search for dataset metadata with podaac dataset id
-http://graywhale:9082/l2ss/dataset/search?datasetId=PODAAC-ASOP2-25X01
+
+```http://graywhale:9082/l2ss/dataset/search?datasetId=PODAAC-ASOP2-25X01```
+
 search for datasets which have variable Sea Surface Temperature or Surface Wind
-http://graywhale:9082/l2ss/dataset/search?variable=Sea%20Surface%20Temperature&variable=Surface%20Wind
-Dataset Variable
-GET /l2ss/dataset/variable
-Description: retrieves dataset configuration information including variables.
-Parameters:
-Name Type Description
-datasetId string datasetId for the configuration information
-Example
+
+```http://graywhale:9082/l2ss/dataset/search?variable=Sea%20Surface%20Temperature&variable=Surface%20Wind```
+
+## Dataset Variable
+
+```GET /l2ss/dataset/variable```
+
+**Description**: retrieves dataset configuration information including variables.
+
+**Parameters**:
+|Name |Type   |Description   |
+|---|---|---|
+|datasetId|string|datasetId for the configuration information|
+  
+**Example**
+
 retrieve dataset configuration information for dataset with persistent id PODAAC-ASOP2-25X01
-http://graywhale:9082/l2ss/dataset/variable?datasetId=PODAAC-ASOP2-25X01
-Search Granules
-GET /l2ss/granule/search
-Description: Retrieve all base granule information (datasetId, start time, end time) matching the specified datasetId, date, and region. This
-approach may change if the data/querying turns out to be too expensive. Response is structured in a minimalistic way to cut down on the
-file size.
-Parameters:
-Name Type Description
-datasetId string Search granules belong to given PODAAC Dataset persistent ID
-bbox string Search granules with Bounding box
-Ex: [-180,-90,180,90] (w,s,e,n)
-startTime date Lower time bound. If not specified, lower time bound of the granules will be used.
-Example: 2011-12-31T23:59:59-06:00Z
-endTime date Upper time bound. If not specified, upper time bound of the granules will be used.
-Example: 2019-12-31T23:59:59-06:00Z
-name string Search granules with exact name or name pattern using wildcard search
-Example: ascat* this matches name that starts with "ascat"
-sort string Sort output. There are two strings delimited by space. The first string is the field name, and the second string is
-'asc' or 'desc'
-Example: sort=Granule-Name asc
-itemsPerPage int number of results to return.
-startIndex int start index of result
-Example
+
+```http://graywhale:9082/l2ss/dataset/variable?datasetId=PODAAC-ASOP2-25X01```
+
+## Search Granules
+
+```GET /l2ss/granule/search```
+
+**Description**: Retrieve all base granule information (datasetId, start time, end time) matching the specified datasetId, date, and region. This approach may change if the data/querying turns out to be too expensive. Response is structured in a minimalistic way to cut down on the file size.
+
+**Parameters**:
+|Name |Type   |Description   |
+|---|---|---|
+|datasetId|string|Search granules belong to given PODAAC Dataset persistent ID|
+|bbox|string|Search granules with Bounding box Ex: [-180,-90,180,90] (w,s,e,n)|
+|startTime|date|Lower time bound. If not specified, lower time bound of the granules will be used. Example: 2011-12-31T23:59:59-06:00Z|
+|endTime|date|Upper time bound. If not specified, upper time bound of the granules will be used. Example: 2019-12-31T23:59:59-06:00Z|
+|name|string|Search granules with exact name or name pattern using wildcard search Example: ascat* this matches name that starts with "ascat"|
+|sort|string|Sort output. There are two strings delimited by space. The first string is the field name, and the second string is 'asc' or 'desc' Example: sort=Granule-Name asc|
+|itemsPerPage|int|number of results to return.|
+|startIndex|int|start index of result| 
+  
+**Example**
+
 search for granules for dataset persistentId = PODAAC-ASOP2-25X01
-http://graywhale:9082/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01
+
+```http://graywhale:9082/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01```
+
 search for granules for dataset persistentId = PODAAC-ASOP2-25X01 and granule name pattern *2015123* and sorted by Granule-StartTime.
-http://graywhale:9082/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01&name=*20150123*&sort=Granule-StartTime%2
-0asc
-Granules Availability
+
+```http://graywhale:9082/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01&name=*20150123*&sort=Granule-StartTime%20asc```
+
+## Granules Availability
 GET /l2ss/granule/availability
 Description: calculates granule counts per day or month from given date range..
 Parameters:
