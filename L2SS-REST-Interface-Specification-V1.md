@@ -142,7 +142,7 @@ GET /l2ss-services/l2ss/preview/[dataset Id]/[year]/[doy]/[granule name]/[variab
 |datasetId|string|Search granules belong to given PODAAC Dataset persistent ID|
 |granule|name|string granule name|
 |year|int|year in 4 digits|
-|doy|int|day of year in 3 digits.|
+|day|int|day of year in 3 digits.|
 |variable id|string|Variable id described in dataset variable service|
 
 **Note**
