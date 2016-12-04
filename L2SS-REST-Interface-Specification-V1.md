@@ -6,7 +6,7 @@ This document specifies the RESTful client-server interface for the HiTIDE appli
 ## Search Dataset
 
 ```
-GET /l2ss/dataset/search
+GET /l2ss-services/l2ss/dataset/search
 ```
 
 **Description**: List available datasets. By default returns all available datasets.
@@ -29,19 +29,19 @@ GET /l2ss/dataset/search
 search for dataset metadata with podaac dataset id
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/dataset/search?datasetId=PODAAC-ASOP2-25X01
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/dataset/search?datasetId=PODAAC-ASOP2-25X01
 ```
 
 search for datasets which have variable Sea Surface Temperature or Surface Wind
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/dataset/search?variable=Sea%20Surface%20Temperature&variable=Surface%20Wind
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/dataset/search?variable=Sea%20Surface%20Temperature&variable=Surface%20Wind
 ```
 
 ## Dataset Variable
 
 ```
-GET /l2ss/dataset/variable
+GET /l2ss-services/l2ss/dataset/variable
 ```
 
 **Description**: retrieves dataset configuration information including variables.
@@ -57,13 +57,13 @@ GET /l2ss/dataset/variable
 retrieve dataset configuration information for dataset with persistent id PODAAC-ASOP2-25X01
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/dataset/variable?datasetId=PODAAC-ASOP2-25X01
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/dataset/variable?datasetId=PODAAC-ASOP2-25X01
 ```
 
 ## Search Granules
 
 ```
-GET /l2ss/granule/search
+GET /l2ss-services/l2ss/granule/search
 ```
 
 **Description**: Retrieve all base granule information (datasetId, start time, end time) matching the specified datasetId, date, and region. This approach may change if the data/querying turns out to be too expensive. Response is structured in a minimalistic way to cut down on the file size.
@@ -86,19 +86,19 @@ GET /l2ss/granule/search
 search for granules for dataset persistentId = PODAAC-ASOP2-25X01
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01
 ```
 
 search for granules for dataset persistentId = PODAAC-ASOP2-25X01 and granule name pattern *2015123* and sorted by Granule-StartTime.
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01&name=*20150123*&sort=Granule-StartTime%20asc
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/granule/search?datasetId=PODAAC-ASOP2-25X01&name=*20150123*&sort=Granule-StartTime%20asc
 ```
 
 ## Granules Availability
 
 ```
-GET /l2ss/granule/availability
+GET /l2ss-services/l2ss/granule/availability
 ```
 
 **Description**: calculates granule counts per day or month from given date range.
@@ -118,19 +118,19 @@ GET /l2ss/granule/availability
 calculate daily granule counts from 2014-10-12 11:42:00Z to 2016-10-12 11:42:00Z for dataset persistentId = PODAAC-ASOP2-25X01
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTime=2016-10-12T11:42:00Z&gap=DAY
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTime=2016-10-12T11:42:00Z&gap=DAY
 ```
 
 calculate monthly granule counts from 2014-10-12 11:42:00Z to 2016-10-12 11:42:00Z for dataset persistentId = PODAAC-ASOP2-25X01
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTime=2016-10-12T11:42:00Z&gap=MONTHS
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/granule/availability?datasetId=PODAAC-ASOP2-25X01&startTime=2014-10-12T11:42:00Z&endTime=2016-10-12T11:42:00Z&gap=MONTHS
 ```
 
 ## Granule Preview Image Service
 
 ```
-GET /l2ss/preview/[dataset Id]/[year]/[doy]/[granule name]/[variable].png
+GET /l2ss-services/l2ss/preview/[dataset Id]/[year]/[doy]/[granule name]/[variable].png
 ```
 
 **Description**: returns thumbnail image of selected variable for selected granule.
@@ -149,13 +149,13 @@ GET /l2ss/preview/[dataset Id]/[year]/[doy]/[granule name]/[variable].png
 Granule search service returns root URL for the images such as follow
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39 344_eps_o_250_2300_ovw.l2.nc
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39 344_eps_o_250_2300_ovw.l2.nc
 ```
 
 and variable names can be found from dataset variable service. Both information can be used to form the URL.
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39
 344_eps_o_250_2300_ovw.l2.nc/[variable].png
 ```
 
@@ -164,14 +164,14 @@ http://podaac-tools.jpl.nasa.gov/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_
 Thumbnail image for dataset PODAAC-ASOP2-25X01, granule ascat_20140520_005700_metopa_39344_eps_o_250_2300_ovw.l2.nc and "variable wind_speed"
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/preview/PODAAC-ASOP2-25X01/2014/140/ascat_20140520_005700_metopa_39
 344_eps_o_250_2300_ovw.l2.nc/wind_speed.png
 ```
 
 ## Image Palette Service
 
 ```
-GET /l2ss/palettes/[palette name].json
+GET /l2ss-services/l2ss/palettes/[palette name].json
 ```
 
 **Description**: returns palette descriptor in json format
@@ -179,13 +179,13 @@ GET /l2ss/palettes/[palette name].json
 **Example**
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/palettes/paletteMedspirationIndexed.json
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/palettes/paletteMedspirationIndexed.json
 ```
 
 ## Granule Download Service
 
 ```
-POST /l2ss/subset/submit
+POST /l2ss-services/l2ss/subset/submit
 ```
 
 **Description**: Submits a job to subset and download. Upon a successful request, token will be returned which can be used to check status.
@@ -254,7 +254,7 @@ _metopa_38800_eps_o_250_2300_ovw.l2.nc"]
 ```
 
 ```
-GET /l2ss/subset/status
+GET /l2ss-services/l2ss/subset/status
 ```
 
 **Description**: check status on existing download job.
@@ -300,5 +300,5 @@ note : partial error means done with some error. error means the whole process f
 **Example**
 
 ```
-http://podaac-tools.jpl.nasa.gov/l2ss/subset/status?token=fakeToken
+http://podaac-tools.jpl.nasa.gov/l2ss-services/l2ss/subset/status?token=fakeToken
 ```
