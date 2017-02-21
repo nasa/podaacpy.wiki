@@ -4,7 +4,7 @@ The following document should be followed for anyone wishing to release Podaacpy
 
 ## Update setup.py and Docs conf.py
 
-Ensure that [_version variable within setup.py](https://github.com/lewismc/podaacpy/blob/master/setup.py#L45) and [version and release variables within conf.py](https://github.com/lewismc/podaacpy/blob/master/docs/source/conf.py#L74-L76) indicate the version you intend to release. Note, this needs to contain semantic versioning e.g. 0.2.0
+Ensure that [_version variable within setup.py](https://github.com/nasa/podaacpy/blob/master/setup.py#L45) and [version and release variables within conf.py](https://github.com/nasa/podaacpy/blob/master/docs/source/conf.py#L74-L76) indicate the version you intend to release. Note, this needs to contain semantic versioning e.g. 0.2.0
 
 ## Create a Tag for the Release
 Create a tag with the following command
