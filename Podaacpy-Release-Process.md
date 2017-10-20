@@ -32,7 +32,7 @@ Once you've successfully uploaded to PyPI Test, perform the same steps but point
 
 ```python setup.py egg_info -Rb '' sdist register upload```
 
-You should now see the package present within Pypi.
+You should now see the package present within [Pypi](https://pypi.org).
 
 ## Upload package to conda-forge
 
