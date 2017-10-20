@@ -55,7 +55,7 @@ Hi Folks,
 We are happy to announce release and immediate availability of Podaacpy [0] 1.9.0.
 
 What is Podaacpy?
-A python utility library for interacting with NASA JPL's PO.DAAC. Full documentation can be found at [1]. This release provides full support for the PO.DAAC HTTPHTTPS upgrade.
+A python utility library for interacting with NASA JPL's PO.DAAC. Full documentation can be found at [1].
 
 How can I install Podaacpy?
 Podaacpy is available through Pip and Conda package managers, more information can be found at [2].
