@@ -46,7 +46,7 @@ If you have not already done so, you should also add your github username to the
 
 If all went well, you've successfully released Podaaacpy. Please announce the following release to the following channels
 ```
-TO: opendev <opendev@jpl.nasa.gov>; podaac-all <podaac-all@jpl.nasa.gov>; opensource <opensource@jpl.nasa.gov>; opensource@lists.nasa.gov <opensource@lists.nasa.gov>
+TO: opendev <opendev@jpl.nasa.gov>; podaac-all <podaac-all@jpl.nasa.gov>; opensource <opensource@jpl.nasa.gov>; opensource@lists.nasa.gov <opensource@lists.nasa.gov>; osemeeting@jpl.nasa.gov
 
 TOPIC: [ANNOUNCEMENT] Podaacpy 1.9.0 Released
 
