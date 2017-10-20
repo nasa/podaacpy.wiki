@@ -16,19 +16,11 @@ Push the tag to remote Github server
 ```git push --tags```
 
 ## Publish to PyPi
-Upload your package to PyPI Test
-
-First lets set up a test
-
-### Test Pypi
-
-```python setup.py register -r pypitest```
-
-This will attempt to register your package against PyPI's test server, just to make sure you've set up everything correctly. If all is good then run.
+Upload your package to PyPI Test, make sure you have set up your ```~/.pypirc``` as [explained here](https://packaging.python.org/guides/migrating-to-pypi-org/#uploading).
 
 ### Test Upload
 
-```python setup.py sdist upload -r pypitest```
+```python setup.py sdist upload -r testpypi```
 
 You should get no errors, and should also now be able to see your library in the test PyPI repository.
 
