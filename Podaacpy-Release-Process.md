@@ -44,7 +44,7 @@ TOPIC: [ANNOUNCEMENT] Podaacpy 1.9.0 Released
 
 Hi Folks,
 
-We are happy to announce release and immediate availability of Podaacpy [0] 1.9.0.
+We are happy to announce release and immediate availability of Podaacpy [0] 2.3.0. We strongly urge all users to upgrade to this release.
 
 What is Podaacpy?
 A python utility library for interacting with NASA JPL's PO.DAAC. Full documentation can be found at [1].
@@ -52,11 +52,14 @@ A python utility library for interacting with NASA JPL's PO.DAAC. Full documenta
 How can I install Podaacpy?
 Podaacpy is available through Pip and Conda package managers, more information can be found at [2].
 
+Software DOI
+See [3]
+
 Community
-Please report any issues to the Podaacpy issue tracker at [3].
+Please report any issues to the Podaacpy issue tracker at [4].
 
 License
-Podaacpy is licensed permissively under the Apache License v2.0, more information can be found at [4].
+Podaacpy is licensed permissively under the Apache License v2.0, more information can be found at [5].
 
 Best
 Lewis
@@ -64,6 +67,8 @@ Lewis
 [0] https://github.com/nasa/podaacpy
 [1] http://podaacpy.readthedocs.io/en/latest/
 [2] https://github.com/nasa/podaacpy#installation
-[3] https://github.com/nasa/podaacpy#community-support-and-development
-[4] https://github.com/nasa/podaacpy#license
+[3] https://github.com/nasa/podaacpy/blob/master/README.rst#software-doi
+[4] https://github.com/nasa/podaacpy#community-support-and-development
+[5] https://github.com/nasa/podaacpy#license
+
 ```
